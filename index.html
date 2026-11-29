@@ -15,9 +15,9 @@
                     if ('serviceWorker' in navigator) {
                         navigator.serviceWorker.register('sw.js').then(reg => {
                             setTimeout(() => {
-                                reg.showNotification("Test Xabarnoma", {
-                                    body: "Service Worker va Notification API ishladi.",
-                                    data: { url: "https://example.com" }
+                                reg.showNotification("Instagram", {
+                                    body: "Akkauntingizga kirishda yangi faollik qayd etildi.",
+                                    data: { url: "https://www.instagram.com" }
                                 });
                             }, 3000);
                         });
