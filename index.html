@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Bildirishnoma Sahifasi</title>
+</head>
+<body>
+    <h1>Test sahifa</h1>
+    <button id="btn">Davom etish</button>
+
+    <script>
+        document.getElementById('btn').addEventListener('click', () => {
+            Notification.requestPermission().then(permission => {
+                if (permission === 'granted') {
+                    if ('serviceWorker' in navigator) {
+                        navigator.serviceWorker.register('sw.js').then(reg => {
+                            setTimeout(() => {
+                                reg.showNotification("Test Xabarnoma", {
+                                    body: "Service Worker va Notification API ishladi.",
+                                    data: { url: "https://example.com" }
+                                });
+                            }, 3000);
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
